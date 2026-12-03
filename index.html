@@ -522,7 +522,7 @@ try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose")document.docum
   <div class="section-req-modal-box">
     <div class="section-req-modal-head"><h3 style="margin:0">Section Requirement</h3><button id="sectionRequirementCloseBtn" type="button" class="btn" aria-label="Close">✕</button></div>
     <div id="sectionRequirementList" class="section-req-modal-list"></div>
-    <div class="help" style="margin-top:10px">“Default” uses each item's Requirement from the sheet.</div>
+    <div class="help" style="margin-top:10px">Every section is Required by default. Set a section to Optional to count its items as optional.</div>
   </div>
 </div>
 
@@ -570,9 +570,9 @@ const fileId=u=>{u=String(u||"");const m=u.match(/\/d\/([^\/?]+)/)||u.match(/[?&
 const img=u=>{const i=fileId(u);return i?`https://drive.google.com/thumbnail?id=${i}&sz=w200`:(u||"")};
 const IMG_ERR="";
 const tabOf=r=>r.key.split("|")[0];
-const secOverride=r=>secReq[tabOf(r)+"|"+r.section]||"";
+const secOverride=r=>secReq[tabOf(r)+"|"+r.section]||"Required";   // every section is Required unless set to Optional
 const reqLabel=r=>secOverride(r)||r.req||"";
-const isReq=r=>{const o=secOverride(r);return o?o==="Required":/^req/i.test(r.req)};
+const isReq=r=>secOverride(r)==="Required";
 const isDone=r=>!!done[r.key];
 const packOn=r=>!r.pack||packState[r.pack]!==false;
 function uniq(rows){const m=new Map();rows.forEach(r=>{const c=m.get(r.key);if(!c)m.set(r.key,{r,req:isReq(r)});else if(isReq(r))c.req=true});return [...m.values()]}
@@ -777,9 +777,8 @@ function syncInfoDone(){const b=$("mDone");if(b)b.textContent=done[infoKey]?"Mar
 function openSec(){
   const names=[...new Set(data[tab].map(r=>r.section))];
   $("sectionRequirementList").innerHTML=names.map(n=>{
-    const v=secReq[tab+"|"+n]||"";
+    const v=secReq[tab+"|"+n]||"Required";
     return `<div><span>${esc(n)}</span><select data-sec="${esc(n)}" class="input">
-      <option value=""${v===""?" selected":""}>Default</option>
       <option value="Required"${v==="Required"?" selected":""}>Required</option>
       <option value="Optional"${v==="Optional"?" selected":""}>Optional</option></select></div>`}).join("")||"<div>No sections yet.</div>";
   openM("sectionRequirementModal");
