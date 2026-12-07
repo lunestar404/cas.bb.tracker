@@ -336,6 +336,33 @@ html[data-theme="forest"]{--bg:#0c1511;--panel:#14221b;--ink:#e3f5ea;--muted:#8f
 html[data-theme="espresso"]{--bg:#17110d;--panel:#231a14;--ink:#f3e6d8;--muted:#b79c85;--line:#3a2b20;--tile:#2b2018;--tile2:#35271d;--field:#1c140f;--btn:#35271d;--hdA:#1e1610;--hdB:#231a14;--hdC:#2b2018;--green:#8fb06a;--green-dark:#8fb06a;--cream:#2b2018;--pink:#e0a46c;--pink-soft:#44301f;--lavender:#e0a46c;--lavender-soft:#35271d;--blue:#3a2b20;--blue-soft:#35271d;--warn:#3d3a1f;--bad:#ff7a8a;--accent:#e0a46c;--accent-soft:#44301f;--accent-dark:#f0c595;--rose:#e8b383;--rose-soft:#44301f;--sage:#8fb06a;--sage-soft:#2a3320;--grp1:#302319;--grp2:#33261b;--grp3:#2c2218;color-scheme:dark}
 html[data-theme="slate"]{--bg:#0f141a;--panel:#19212b;--ink:#e4ebf3;--muted:#8fa0b3;--line:#2b3a4d;--tile:#1f2833;--tile2:#26313f;--field:#131a22;--btn:#26313f;--hdA:#151c25;--hdB:#19212b;--hdC:#1f2833;--green:#5fbf8a;--green-dark:#5fbf8a;--cream:#1f2833;--pink:#7aa2ff;--pink-soft:#26364f;--lavender:#7aa2ff;--lavender-soft:#26313f;--blue:#2b3a4d;--blue-soft:#26313f;--warn:#3d3a1f;--bad:#ff7a8a;--accent:#7aa2ff;--accent-soft:#26364f;--accent-dark:#aac2ff;--rose:#94b4ff;--rose-soft:#26364f;--sage:#5fbf8a;--sage-soft:#1f3a35;--grp1:#202b38;--grp2:#222c3b;--grp3:#1d2a36;color-scheme:dark}
 
+
+html[data-theme="live"]{--bg:#e3eef9;--panel:rgba(255,255,255,.92);--panel-solid:#ffffff;--ink:#2a4260;--muted:#6b86a3;--line:#c5dcef;--tile:#f2f8fe;--tile2:#dff0fc;--field:#f6fbff;--btn:#e8f3fc;--hdA:#ffffff;--hdB:#e9f4fd;--hdC:#dcecfa;--green:#7cc24f;--green-dark:#4d8f1f;--cream:#dff0fc;--pink:#7cc24f;--pink-soft:#e3f4d3;--lavender:#7cc24f;--lavender-soft:#dff0fc;--blue:#c5dcef;--blue-soft:#dff0fc;--accent:#7cc24f;--accent-soft:#e3f4d3;--accent-dark:#4d8f1f;--rose:#7cc24f;--rose-soft:#e3f4d3;--sage:#7cc24f;--sage-soft:#e3f4d3;--grp1:#dff0fc;--grp2:#f2f8fe;--grp3:#dff0fc;--warn:#fff3c4;--bad:#d9534f}
+html[data-theme="live"]{background-color:#e3eef9}
+html[data-theme="live"]::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#d3e7f8,#e8f2fb 55%,#f4f9fd);pointer-events:none}
+html[data-theme="live"] body,html[data-theme="live"] .hero,html[data-theme="live"] .hero-inner,html[data-theme="live"] .layout,html[data-theme="live"] .main{background:transparent !important}
+html[data-theme="live"] .modal,html[data-theme="live"] .section-req-modal-box,html[data-theme="live"] .theme-menu{background:var(--panel-solid) !important}
+html[data-theme="live"] .theme-opt:hover,html[data-theme="live"] .theme-opt.on{background:var(--accent-soft) !important}
+html[data-theme="cas"]{--bg:#d8e8f7;--panel:rgba(255,255,255,.94);--panel-solid:#ffffff;--ink:#2a4260;--muted:#6b86a3;--line:#bcd6ee;--tile:#f3f8fe;--tile2:#d9ebfb;--field:#f8fbff;--btn:#e3f0fb;--hdA:#ffffff;--hdB:#e4f0fb;--hdC:#d3e6f7;--green:#6fbf6a;--green-dark:#3f8f3a;--cream:#d9ebfb;--pink:#3a96e8;--pink-soft:#d9ebfb;--lavender:#3a96e8;--lavender-soft:#d9ebfb;--blue:#bcd6ee;--blue-soft:#d9ebfb;--accent:#3a96e8;--accent-soft:#d9ebfb;--accent-dark:#1f6fb8;--rose:#3a96e8;--rose-soft:#d9ebfb;--sage:#6fbf6a;--sage-soft:#d9ebfb;--grp1:#d9ebfb;--grp2:#f3f8fe;--grp3:#d9ebfb;--warn:#fff3c4;--bad:#d9534f}
+html[data-theme="cas"]{background-color:#d8e8f7}
+html[data-theme="cas"]::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(170deg,#c9e0f5,#dcecf9 50%,#eaf4fc);pointer-events:none}
+html[data-theme="cas"] body,html[data-theme="cas"] .hero,html[data-theme="cas"] .hero-inner,html[data-theme="cas"] .layout,html[data-theme="cas"] .main{background:transparent !important}
+html[data-theme="cas"] .modal,html[data-theme="cas"] .section-req-modal-box,html[data-theme="cas"] .theme-menu{background:var(--panel-solid) !important}
+html[data-theme="cas"] .theme-opt:hover,html[data-theme="cas"] .theme-opt.on{background:var(--accent-soft) !important}
+html[data-theme="buildbuy"]{--bg:#4f8aa3;--panel:rgba(255,255,255,.95);--panel-solid:#ffffff;--ink:#2d4a5a;--muted:#628396;--line:#c3dbe5;--tile:#e6f2f6;--tile2:#dcedf2;--field:#f4fafc;--btn:#e1eff4;--hdA:#34596f;--hdB:#3f6e87;--hdC:#4a7d96;--green:#7bbf6a;--green-dark:#4a8f3f;--cream:#dcedf2;--pink:#5a9bb3;--pink-soft:#dcedf2;--lavender:#5a9bb3;--lavender-soft:#dcedf2;--blue:#c3dbe5;--blue-soft:#dcedf2;--accent:#5a9bb3;--accent-soft:#dcedf2;--accent-dark:#2f6e87;--rose:#5a9bb3;--rose-soft:#dcedf2;--sage:#7bbf6a;--sage-soft:#dcedf2;--grp1:#dcedf2;--grp2:#e6f2f6;--grp3:#dcedf2;--warn:#fff3c4;--bad:#d9534f}
+html[data-theme="buildbuy"]{background-color:#4f8aa3}
+html[data-theme="buildbuy"]::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(160deg,#3b6680,#5a9bb3 55%,#74b8c8);pointer-events:none}
+html[data-theme="buildbuy"] body,html[data-theme="buildbuy"] .hero,html[data-theme="buildbuy"] .hero-inner,html[data-theme="buildbuy"] .layout,html[data-theme="buildbuy"] .main{background:transparent !important}
+html[data-theme="buildbuy"] .modal,html[data-theme="buildbuy"] .section-req-modal-box,html[data-theme="buildbuy"] .theme-menu{background:var(--panel-solid) !important}
+html[data-theme="buildbuy"] .theme-opt:hover,html[data-theme="buildbuy"] .theme-opt.on{background:var(--accent-soft) !important}
+html[data-theme="buildbuy"] header,html[data-theme="buildbuy"] header .logo,html[data-theme="buildbuy"] .hero h1{color:#ffffff !important}
+html[data-theme="simsnight"]{--bg:#10203f;--panel:rgba(22,38,70,.92);--panel-solid:#152443;--ink:#e5eefc;--muted:#8ea6c8;--line:#2b4470;--tile:#1a2d52;--tile2:#22385f;--field:#101c37;--btn:#22385f;--hdA:#0f1c38;--hdB:#14264a;--hdC:#183056;--green:#8de25d;--green-dark:#8de25d;--cream:#22385f;--pink:#8de25d;--pink-soft:#20402f;--lavender:#8de25d;--lavender-soft:#22385f;--blue:#2b4470;--blue-soft:#22385f;--accent:#8de25d;--accent-soft:#20402f;--accent-dark:#b7f58f;--rose:#8de25d;--rose-soft:#20402f;--sage:#8de25d;--sage-soft:#20402f;--grp1:#22385f;--grp2:#1a2d52;--grp3:#22385f;--warn:#3d3a1f;--bad:#ff7a8a;color-scheme:dark}
+html[data-theme="simsnight"]{background-color:#10203f}
+html[data-theme="simsnight"]::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(165deg,#0c1630,#14264a 55%,#0e2038);pointer-events:none}
+html[data-theme="simsnight"] body,html[data-theme="simsnight"] .hero,html[data-theme="simsnight"] .hero-inner,html[data-theme="simsnight"] .layout,html[data-theme="simsnight"] .main{background:transparent !important}
+html[data-theme="simsnight"] .modal,html[data-theme="simsnight"] .section-req-modal-box,html[data-theme="simsnight"] .theme-menu{background:var(--panel-solid) !important}
+html[data-theme="simsnight"] .theme-opt:hover,html[data-theme="simsnight"] .theme-opt.on{background:var(--accent-soft) !important}
+
 /* theme picker */
 .theme-wrap{position:relative;display:flex;align-items:center;gap:10px}
 .theme-menu{max-height:70vh;overflow-y:auto;display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:10050;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -402,7 +429,7 @@ html body .section.section.section > .section-head.section-head{background:var(-
 #content .section.is-collapsed .section-body{display:none !important}
 </style>
 <script>
-try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","strawberry","cottage","lavender","mocha","ocean","cotton","galaxy","obsidian","forest","espresso","slate"].indexOf(__t)>-1)document.documentElement.setAttribute("data-theme",__t)}catch(e){}
+try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","strawberry","cottage","lavender","mocha","ocean","cotton","galaxy","obsidian","forest","espresso","slate","live","cas","buildbuy","simsnight"].indexOf(__t)>-1)document.documentElement.setAttribute("data-theme",__t)}catch(e){}
 </script>
 </head>
 <body>
@@ -862,7 +889,12 @@ refresh();setInterval(refresh,REFRESH_MS);
     {id:"obsidian",n:"Obsidian rose",c:["#120d10","#1d1519","#f08fb0"]},
     {id:"forest",n:"Deep forest",c:["#0c1511","#14221b","#5fd49a"]},
     {id:"espresso",n:"Espresso",c:["#17110d","#231a14","#e0a46c"]},
-    {id:"slate",n:"Slate steel",c:["#0f141a","#19212b","#7aa2ff"]}
+    {id:"slate",n:"Slate steel",c:["#0f141a","#19212b","#7aa2ff"]},
+    {h:"The Sims 4"},
+    {id:"live",n:"Live mode",c:["#e3eef9","#ffffff","#7cc24f"]},
+    {id:"cas",n:"Create-a-Sim",c:["#d8e8f7","#ffffff","#3a96e8"]},
+    {id:"buildbuy",n:"Build / Buy",c:["#3b6680","#74b8c8","#7bbf6a"]},
+    {id:"simsnight",n:"Sims night",c:["#0c1630","#17284a","#8de25d"]}
   ];
   var btn=document.getElementById("themeBtn"), menu=document.getElementById("themeMenu");
   if(!btn||!menu) return;
