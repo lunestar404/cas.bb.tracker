@@ -56,8 +56,15 @@ button,input,select,textarea{font:inherit}
 .status.ok{color:#2e7f3e}.status.bad{color:var(--bad)}
 #sectionFilter,#sectionFilter option{text-transform:uppercase}
 /* pack filter icons */
+.pack-row{display:flex;align-items:center;gap:12px;padding:9px 6px;border-bottom:1px solid var(--line,#eee);cursor:pointer;opacity:.45}
+.pack-row.on{opacity:1}
+.pack-row-icon{width:34px;height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.pack-row-icon img{width:34px;height:34px;object-fit:contain}
+.pack-row-name{flex:1;min-width:0;font-size:13px}
+.pack-row-check{width:22px;height:22px;border-radius:50%;background:var(--accent-soft,#eee);color:var(--accent-dark,#555);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 22px}
+.pack-row:not(.on) .pack-row-check{background:transparent;border:1px dashed var(--line,#ccc)}
 .packlist{padding:3px;max-height:250px;overflow:auto;border:1px solid #eee}
-#packs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-start}
+#packs{display:block}
 #packs .pack{flex:0 0 38px;width:38px;height:38px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;position:relative}
 .pack-filter-icon,.pack-filter-fallback{width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;opacity:.3;filter:grayscale(100%);transition:.2s ease}
 .pack-filter-icon.active{opacity:1;filter:none}
@@ -462,7 +469,6 @@ try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","
       <button type="button" class="req-btn" data-req-filter="Optional">Optional</button>
     </div>
   </section>
-  <section><h3>Pack / Event</h3><div id="packs" class="packlist"></div></section>
   <section><h3>Pack Progress</h3><div id="packProgressList" class="pack-progress-list"></div></section>
   <section>
     <h3>View Goals</h3>
@@ -517,11 +523,22 @@ try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","
   </div>
 
   <div class="content-toolbar">
+    <button id="packFilterBtn" class="btn" type="button">🎲 Pack filter</button>
     <button id="sectionRequirementBtn" class="btn" type="button">⚙️ Section Requirements</button>
   </div>
 
   <div id="content"><div class="card empty">Loading sheet data…</div></div>
 </main>
+</div>
+
+<div id="packFilterModal" class="section-req-modal" style="display:none">
+  <div class="section-req-modal-backdrop"></div>
+  <div class="section-req-modal-box">
+    <div class="section-req-modal-head"><h3 style="margin:0">Pack filter</h3><button id="packFilterCloseBtn" type="button" class="btn" aria-label="Close">✕</button></div>
+    <div class="actions" style="margin-bottom:10px"><button id="packAllOn" type="button" class="btn">Select all</button><button id="packAllOff" type="button" class="btn">Clear all</button></div>
+    <div id="packs" class="section-req-modal-list"></div>
+    <div class="help" style="margin-top:10px">Tap a pack to show or hide its goals.</div>
+  </div>
 </div>
 
 <div id="sectionRequirementModal" class="section-req-modal" style="display:none">
@@ -656,8 +673,7 @@ function renderPacks(){
   const list=packList();
   $("packs").innerHTML=list.map(([p,ic])=>{
     const on=packState[p]!==false;
-    return `<div class="pack">${ic?`<span class="pack-filter-icon ${on?"active":""}" data-name="${esc(p)}" data-pack="${esc(p)}"><img loading="lazy" src="${img(ic)}" alt="" onerror="${IMG_ERR}"></span>`
-      :`<span class="pack-filter-fallback ${on?"active":""}" data-name="${esc(p)}" data-pack="${esc(p)}" style="${on?"":"opacity:.35"}">${esc(p.slice(0,2))}</span>`}</div>`;
+    return `<div class="pack-row ${on?"on":""}" data-pack="${esc(p)}"><span class="pack-row-icon">${ic?`<img loading="lazy" src="${img(ic)}" alt="" onerror="${IMG_ERR}">`:esc(p.slice(0,2))}</span><span class="pack-row-name">${esc(p)}</span><span class="pack-row-check">${on?"✓":""}</span></div>`;
   }).join("")||'<div class="status">No pack data.</div>';
 }
 function refreshPackTabs(){
@@ -826,6 +842,10 @@ document.addEventListener("keydown",e=>{
 $("goalStatusViewFilter").addEventListener("change",render);
 $("filtersToggle").onclick=()=>$("mainLayout").classList.toggle("filters-hidden");
 $("refreshBtn").onclick=refresh;
+$("packFilterBtn").onclick=()=>{renderPacks();openM("packFilterModal")};
+$("packFilterCloseBtn").onclick=()=>closeM("packFilterModal");
+$("packAllOn").onclick=()=>{packState={};save(LS.packs,packState);render()};
+$("packAllOff").onclick=()=>{packList().forEach(([p])=>{packState[p]=false});save(LS.packs,packState);render()};
 $("sectionRequirementBtn").onclick=openSec;$("sectionRequirementCloseBtn").onclick=()=>closeM("sectionRequirementModal");
 $("resetBtn").onclick=()=>{if(confirm("Reset all completion progress?")){done={};save(LS.done,done);addHistory("All goals","Progress reset");render()}};
 $("exportBtn").onclick=()=>{
