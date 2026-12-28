@@ -516,7 +516,6 @@ try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","
   </div>
 
   <div class="content-toolbar">
-    <button id="countCheckBtn" class="btn" type="button">🔢 Count check</button>
     <button id="sectionRequirementBtn" class="btn" type="button">⚙️ Section Requirements</button>
   </div>
 
@@ -530,14 +529,6 @@ try{var __t=localStorage.getItem("ss_theme");if(__t&&__t!=="rose"&&["midnight","
     <div class="section-req-modal-head"><h3 style="margin:0">Section Requirement</h3><button id="sectionRequirementCloseBtn" type="button" class="btn" aria-label="Close">✕</button></div>
     <div id="sectionRequirementList" class="section-req-modal-list"></div>
     <div class="help" style="margin-top:10px">Every section is Required by default. Set a section to Optional to count its items as optional.</div>
-  </div>
-</div>
-
-<div id="countCheckModal" class="section-req-modal" style="display:none">
-  <div class="section-req-modal-backdrop"></div>
-  <div class="section-req-modal-box">
-    <div class="section-req-modal-head"><h3 style="margin:0">Count check</h3><button id="countCheckCloseBtn" type="button" class="btn" aria-label="Close">✕</button></div>
-    <div id="countCheckList" class="section-req-modal-list"></div>
   </div>
 </div>
 
@@ -790,17 +781,6 @@ function openSec(){
       <option value="Optional"${v==="Optional"?" selected":""}>Optional</option></select></div>`}).join("")||"<div>No sections yet.</div>";
   openM("sectionRequirementModal");
 }
-function openCount(){
-  const rows=data[tab],on=rows.filter(packOn);
-  const row=(l,v,n)=>`<div class="count-row"><span>${l}${n?`<div class="help">${n}</div>`:""}</span><b>${v}</b></div>`;
-  const u=uniq(on),shared=on.length-u.length,off=rows.length-on.length,rq=u.filter(x=>x.req).length;
-  let h=row("Rows loaded from the sheet ("+TABS.find(t=>t.key===tab).label+")",rows.length);
-  if(off)h+=row("− Not counted: their pack is switched OFF in the side panel","−"+off);
-  if(shared)h+=row("− Same icon in several sections (counted once)","−"+shared);
-  h+=row("Required",rq)+row("Optional",u.length-rq);
-  h+=`<div class="count-row" style="font-size:15px"><b>Total shown in the progress card</b><b>${u.length}</b></div>`;
-  $("countCheckList").innerHTML=h;openM("countCheckModal");
-}
 
 /* ---------- events ---------- */
 document.addEventListener("click",e=>{
@@ -846,7 +826,6 @@ $("goalStatusViewFilter").addEventListener("change",render);
 $("filtersToggle").onclick=()=>$("mainLayout").classList.toggle("filters-hidden");
 $("refreshBtn").onclick=refresh;
 $("sectionRequirementBtn").onclick=openSec;$("sectionRequirementCloseBtn").onclick=()=>closeM("sectionRequirementModal");
-$("countCheckBtn").onclick=openCount;$("countCheckCloseBtn").onclick=()=>closeM("countCheckModal");
 $("resetBtn").onclick=()=>{if(confirm("Reset all completion progress?")){done={};save(LS.done,done);addHistory("All goals","Progress reset");render()}};
 $("exportBtn").onclick=()=>{
   const blob=new Blob([JSON.stringify({done,packState,secReq,sheetId:SHEET_ID},null,2)],{type:"application/json"});
